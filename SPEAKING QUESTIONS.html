@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Speaking Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Inter:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0C4651;
+            --accent: #E6FF2A;
+            --text: #FFFFFF;
+            --text-dim: #A0B8BC;
+            --card-bg: #124E59;
+            --card-border: #1F5963;
+            --number-color: #7A9398;
+            --bullet-color: #E6FF2A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--accent);
+            letter-spacing: -1px;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            background-color: transparent;
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--accent);
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            color: var(--bg);
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 8px 0;
+            margin-bottom: 24px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .btn-back:hover {
+            color: var(--accent);
+        }
+
+        .part-heading {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .topic-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .topic-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .topic-item:hover {
+            border-color: var(--accent);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .topic-header:hover {
+            background-color: #155864;
+        }
+
+        .topic-title-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .topic-number {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--number-color);
+            letter-spacing: 0.5px;
+            min-width: 30px;
+        }
+
+        .topic-title {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .topic-arrow {
+            font-size: 1.2rem;
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
+
+        .question-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .question-item {
+            font-size: 1rem;
+            line-height: 1.5;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .cue-card-main {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--accent);
+        }
+
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 0 8px;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .bullet-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--bullet-color);
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            h1, .main-title {
+                font-size: 2.5rem;
+                margin-bottom: 40px;
+            }
+            .btn {
+                font-size: 1.2rem;
+                padding: 16px 18px;
+            }
+            .part-heading {
+                font-size: 1.5rem;
+            }
+            .topic-title {
+                font-size: 1.05rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Главный экран -->
+        <div id="main-screen" class="screen active">
+            <h1 class="main-title">IELTS Speaking</h1>
+            <button class="btn" onclick="showScreen('part1-screen')">Part 1</button>
+            <button class="btn" onclick="showScreen('part2-screen')">Part 2</button>
+            <button class="btn" onclick="showScreen('part3-screen')">Part 3</button>
+        </div>
+
+        <!-- Экран Part 1 -->
+        <div id="part1-screen" class="screen">
+            <button class="btn-back" onclick="showScreen('main-screen')">← Назад</button>
+            <h2 class="part-heading">Part 1</h2>
+            <div id="part1-topics" class="topic-list"></div>
+        </div>
+
+        <!-- Экран Part 2 -->
+        <div id="part2-screen" class="screen">
+            <button class="btn-back" onclick="showScreen('main-screen')">← Назад</button>
+            <h2 class="part-heading">Part 2</h2>
+            <div id="part2-topics" class="topic-list"></div>
+        </div>
+
+        <!-- Экран Part 3 -->
+        <div id="part3-screen" class="screen">
+            <button class="btn-back" onclick="showScreen('main-screen')">← Назад</button>
+            <h2 class="part-heading">Part 3</h2>
+            <div id="part3-topics" class="topic-list"></div>
+        </div>
+
+        <!-- Экран темы (detail) -->
+        <div id="topic-detail-screen" class="screen">
+            <button class="btn-back" onclick="goBackToPart()">← Назад</button>
+            <h2 class="part-heading" id="topic-detail-heading"></h2>
+            <div id="topic-detail-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========== ДАННЫЕ ==========
+        const part1Topics = [
+            {
+                number: "1",
+                title: "Work and Studies",
+                questions: [
+                    "Do you work or are you a student?",
+                    "What work do you do? / What subjects are you studying?",
+                    "Why did you choose that job?",
+                    "Why did you choose to study that subject?",
+                    "Do you like your job?",
+                    "Is there anything you dislike about your job?",
+                    "What do you like about your studies?",
+                    "What do you dislike about your studies?",
+                    "What was your dream job when you were young?",
+                    "Have you changed your mind on your dream job?"
+                ]
+            },
+            {
+                number: "2",
+                title: "Hometown, Area You Live In",
+                questions: [
+                    "Please describe your hometown a little.",
+                    "What is your town well-known for?",
+                    "Do you like your hometown?",
+                    "Is that a big city or a small place?",
+                    "How long have you been living there?",
+                    "Do you think you will continue living there for a long time?",
+                    "Would you like to live in the countryside in the future?",
+                    "Have you ever lived in the countryside?",
+                    "Do you ever spend time in the countryside?",
+                    "What is the difference between living in the countryside and the city?",
+                    "What do people living in the countryside like to do?",
+                    "What do you like to do in the countryside?",
+                    "How has your town changed over the last 20 years?"
+                ]
+            },
+            {
+                number: "3",
+                title: "Home and Accommodation",
+                questions: [
+                    "What colour would you choose to paint the walls of your room?",
+                    "What colour would you never use in your home?",
+                    "Can you describe the place where you live?",
+                    "What kind of housing accommodation do you live in?",
+                    "What do you like about your flat?",
+                    "Which room does your family spend most of the time in?",
+                    "What can you see from the windows where you live?",
+                    "Do you prefer living in a house or a flat?",
+                    "What would you like to change in your flat?",
+                    "What do you dislike about your flat?"
+                ]
+            },
+            {
+                number: "25",
+                title: "Teachers",
+                questions: [
+                    "Would you like to be a teacher?",
+                    "Do you think you could be a teacher?",
+                    "Did (Do) you have a favourite teacher?",
+                    "How does this teacher help you?",
+                    "How has your favourite teacher helped you?"
+                ]
+            },
+            {
+                number: "26",
+                title: "Social Media",
+                questions: [
+                    "Do you think you spend too much time on social media?",
+                    "What do people often do on social media?"
+                ]
+            },
+            {
+                number: "27",
+                title: "Dreams and Ambitions",
+                questions: [
+                    "What was your dream when you were a child?",
+                    "Are you the kind of person who sticks to dreams?",
+                    "Do you think you are an ambitious person?",
+                    "Are you an ambitious person?",
+                    "What is your dream job?"
+                ]
+            },
+            {
+                number: "28",
+                title: "Mirrors",
+                questions: [
+                    "Would you use mirrors to decorate your room?",
+                    "Do you usually take a mirror with you?",
+                    "How often do you use a mirror?",
+                    "Do you like looking at yourself in a mirror?",
+                    "Have you ever bought a mirror?",
+                    "Do you use a mirror before buying clothing?",
+                    "What functions does a mirror have?",
+                    "Do you think a mirror is a good decoration?"
+                ]
+            },
+            {
+                number: "29",
+                title: "Music",
+                questions: [
+                    "Do you prefer sad or happy music?",
+                    "Does happy music make you feel more excited?"
+                ]
+            },
+            {
+                number: "30",
+                title: "Tidiness",
+                questions: [
+                    "Would you say you are a tidy person?",
+                    "Do you like to keep things tidy?",
+                    "How do you keep things tidy?",
+                    "Do you think it is possible for people to be tidy all the time?",
+                    "Did you use to keep your room tidy as a child?"
+                ]
+            },
+            {
+                number: "31",
+                title: "Websites",
+                questions: [
+                    "What kinds of websites do you often visit?",
+                    "What kinds of websites are popular in your country?",
+                    "What is your favourite website?",
+                    "Are there any changes to the websites you often visit?"
+                ]
+            },
+            {
+                number: "32",
+                title: "Watches",
+                questions: [
+                    "Do you like to wear watches?",
+                    "Do you think a watch is important for you?",
+                    "Have you ever received a watch as a gift?",
+                    "Why do people like expensive watches?"
+                ]
+            },
+            {
+                number: "33",
+                title: "Shopping",
+                questions: [
+                    "Do you like shopping?",
+                    "How often do you go shopping?",
+                    "Do you compare prices when you shop?",
+                    "Is it difficult for you to make choices when you shop?"
+                ]
+            },
+            {
+                number: "34",
+                title: "Cars",
+                questions: [
+                    "What type of car do you like?",
+                    "What colour car would you choose to buy?",
+                    "Do you think car colours are important?",
+                    "What do you usually do when there's a traffic jam?",
+                    "Do you prefer to be a driver or a passenger?"
+                ]
+            },
+            {
+                number: "35",
+                title: "Parks",
+                questions: [
+                    "Do you like to go to parks?",
+                    "When was the last time you went to the park?",
+                    "Do people in your country often go to parks?"
+                ]
+            },
+            {
+                number: "36",
+                title: "Science",
+                questions: [
+                    "Do you like science?",
+                    "Did you like science classes when you were young?"
+                ]
+            },
+            {
+                number: "37",
+                title: "Outer Space and Stars",
+                questions: [
+                    "Do you want to travel in the outer space?",
+                    "What would you do if you had an opportunity?",
+                    "Do you think it's necessary to see other planets?",
+                    "Are you interested in films about outer space and stars?",
+                    "Do you like science fiction movies?",
+                    "Have you ever taken a course about stars?",
+                    "Is it important to study stars?",
+                    "Do you want to know more about outer space?"
+                ]
+            },
+            {
+                number: "38",
+                title: "Headphones",
+                questions: [
+                    "Do you use headphones?",
+                    "In what situations would you use headphones?",
+                    "What type of headphones do you use?",
+                    "In what situations would you NOT use headphones?"
+                ]
+            },
+            {
+                number: "39",
+                title: "Singing",
+                questions: [
+                    "Do you think singing can bring happiness to people?"
+                ]
+            },
+            {
+                number: "40",
+                title: "Art",
+                questions: [
+                    "Do you like modern art or traditional art?",
+                    "Do you like art?",
+                    "Have you ever visited an art gallery?",
+                    "Do you think it would be interesting for you to be an artist?"
+                ]
+            },
+            {
+                number: "41",
+                title: "Clothes",
+                questions: [
+                    "Do you usually wear T-shirts?",
+                    "Do you like wearing T-shirts?",
+                    "Do you like T-shirts with pictures and prints?",
+                    "What colour clothes do you like to wear?",
+                    "What are the differences between men and women's preference in colour?",
+                    "What kind of clothes do you like to wear?",
+                    "What kind of clothes do you never wear?",
+                    "Do you wear the same style of clothes on weekdays and weekends?"
+                ]
+            },
+            {
+                number: "42",
+                title: "Jokes",
+                questions: [
+                    "Are you good at telling jokes?",
+                    "Do your friends like to tell jokes?",
+                    "Do you like to watch comedies?"
+                ]
+            },
+            {
+                number: "43",
+                title: "Morning Routines",
+                questions: [
+                    "What is your morning routine?",
+                    "Do you spend your mornings doing the same things on both weekends and weekdays?",
+                    "Is breakfast important?",
+                    "Do you like to get up early?"
+                ]
+            },
+            {
+                number: "44",
+                title: "Evening Time",
+                questions: [
+                    "Do you like the morning or the evening?",
+                    "What do you usually do in the evening?"
+                ]
+            },
+            {
+                number: "45",
+                title: "History",
+                questions: [
+                    "Do you think history is important?",
+                    "Do you like to learn about history?",
+                    "Do you think the internet is a good place to learn about history?"
+                ]
+            },
+            {
+                number: "46",
+                title: "Old Buildings",
+                questions: [
+                    "Do you prefer living in an old building or a modern house?",
+                    "Should old buildings be preserved?",
+                    "Are there any old buildings you want to see in the future?",
+                    "What aspect of culture do old buildings reflect?",
+                    "How do old buildings affect the appearance of a place?"
+                ]
+            },
+            {
+                number: "47",
+                title: "Films",
+                questions: [
+                    "What kinds of movies do you like best?",
+                    "How often do you go to a cinema to watch a movie?",
+                    "Did you usually go to the cinema when you were a kid?",
+                    "What was the first film that you watched?",
+                    "Do you like to watch movies alone or with your friends?",
+                    "Do you like to go to the cinema with your friends?",
+                    "Do you prefer foreign films or films made in your country?"
+                ]
+            },
+            {
+                number: "48",
+                title: "Sports Programs",
+                questions: [
+                    "Do you like watching sports programs on TV?",
+                    "Who do you like to watch live sports games with?"
+                ]
+            }
+        ];
+
+        const part2Topics = [
+            {
+                number: "32",
+                title: "Place you'd like to visit in your free time",
+                cueCard: "Describe a place you'd like to visit in your free time.",
+                bullets: [
+                    "where it is",
+                    "what you will do there",
+                    "how long you will stay there",
+                    "why you'd like to visit it"
+                ]
+            },
+            {
+                number: "33",
+                title: "Special Cake",
+                cueCard: "Describe a special cake you received.",
+                bullets: [
+                    "what kind of cake it was",
+                    "when you had it",
+                    "who you were with",
+                    "why it was special"
+                ]
+            },
+            {
+                number: "34",
+                title: "Tall Building",
+                cueCard: "Describe a tall building in your town that you like or dislike.",
+                bullets: [
+                    "where this building is",
+                    "what it looks like",
+                    "what it is used for",
+                    "explain why you like or dislike it"
+                ]
+            },
+            {
+                number: "35",
+                title: "Getting Up Early",
+                cueCard: "Describe an occasion when you got up extremely early.",
+                bullets: [
+                    "when this happened",
+                    "what you needed to do on that day",
+                    "who you were with",
+                    "how you felt about getting up early on that day"
+                ]
+            },
+            {
+                number: "36",
+                title: "New Law",
+                cueCard: "Describe a new law you would like to introduce in your country.",
+                bullets: [
+                    "what law it is, what changes it brings",
+                    "whether it will be popular",
+                    "how you came up with the new law",
+                    "how you feel about it"
+                ]
+            },
+            {
+                number: "37",
+                title: "Person Who Loves to Grow Plants",
+                cueCard: "Describe a person you know who loves to grow plants (vegetables, fruits, flowers).",
+                bullets: [
+                    "who this person is",
+                    "what this person grows",
+                    "where this person grows them",
+                    "why this person loves to grow plants"
+                ]
+            },
+            {
+                number: "38",
+                title: "Childhood Friend",
+                cueCard: "Describe a friend from your childhood.",
+                bullets: [
+                    "who this person is",
+                    "how you met each other",
+                    "what you did together",
+                    "explain why you liked him or her"
+                ]
+            },
+            {
+                number: "39",
+                title: "Plan You Had to Change",
+                cueCard: "Describe a plan you had to change.",
+                bullets: [
+                    "what the plan was",
+                    "why you had to change it",
+                    "what the new plan was",
+                    "how you felt about the change"
+                ]
+            },
+            {
+                number: "40",
+                title: "Food for Special Occasions",
+                cueCard: "Describe a type of food that people eat at special events.",
+                bullets: [
+                    "what the food is",
+                    "why people eat it at special events",
+                    "how people prepare this food",
+                    "why you like this food so much"
+                ]
+            },
+            {
+                number: "41",
+                title: "Live Sports Event You Watched",
+                cueCard: "Describe a time when you watched a live sports event and liked it.",
+                bullets: [
+                    "what the sports event was",
+                    "where and when the sports event took place",
+                    "why you watched it live",
+                    "why you liked it live"
+                ]
+            },
+            {
+                number: "42",
+                title: "Place You've Travelled To That You'd Like to Recommend to Others",
+                cueCard: "Describe a place you've travelled to that you'd recommend to others.",
+                bullets: [
+                    "what place it was",
+                    "why you went there",
+                    "what you did there",
+                    "how you felt about it"
+                ]
+            },
+            {
+                number: "43",
+                title: "Important Decision You Made",
+                cueCard: "Describe an important decision you made.",
+                bullets: [
+                    "what the decision was",
+                    "how you made your decision",
+                    "what the results of the decision were",
+                    "why it was important"
+                ]
+            },
+            {
+                number: "44",
+                title: "Teamwork",
+                cueCard: "Describe a time when you worked in a group.",
+                bullets: [
+                    "what the team was like",
+                    "why you joined it",
+                    "what you did",
+                    "how you felt about it"
+                ]
+            },
+            {
+                number: "45",
+                title: "Successful Business Person You Know",
+                cueCard: "Describe a successful business person you know.",
+                bullets: [
+                    "who this person is",
+                    "how you know them",
+                    "what business this person does",
+                    "why this person is successful"
+                ]
+            },
+            {
+                number: "46",
+                title: "Home You Like But Don't Want to Live In",
+                cueCard: "Describe a home that you like but don't want to live in.",
+                bullets: [
+                    "where it was",
+                    "what it looked like",
+                    "why you visited it",
+                    "why you don't want to live there"
+                ]
+            },
+            {
+                number: "47",
+                title: "Important River",
+                cueCard: "Describe an important river or lake in your country.",
+                bullets: [
+                    "what river it is",
+                    "what you know about it",
+                    "why it is important"
+                ]
+            },
+            {
+                number: "48",
+                title: "Thing You Did to Learn a Language",
+                cueCard: "Describe a thing you did to learn a language.",
+                bullets: [
+                    "what language you learned",
+                    "what you did",
+                    "how it helped you",
+                    "how you felt about it"
+                ]
+            },
+            {
+                number: "49",
+                title: "Environmental Law",
+                cueCard: "Describe a law on environmental protection.",
+                bullets: [
+                    "what the law is",
+                    "how you first learned about it",
+                    "who benefits from this law",
+                    "how you feel about it"
+                ]
+            },
+            {
+                number: "50",
+                title: "Special Day Out That Didn't Cost a Lot",
+                cueCard: "Describe a special day out that didn't cost a lot.",
+                bullets: [
+                    "what you did",
+                    "when it was",
+                    "who you were with",
+                    "why it was special"
+                ]
+            },
+            {
+                number: "51",
+                title: "Organizing a Happy Event",
+                cueCard: "Describe a time when you organized a happy event successfully.",
+                bullets: [
+                    "what the event was",
+                    "when and where it was",
+                    "say whether it was easy or difficult",
+                    "how you prepared"
+                ]
+            },
+            {
+                number: "52",
+                title: "Traffic Jam",
+                cueCard: "Describe an occasion when you got stuck in a traffic jam.",
+                bullets: [
+                    "where you went",
+                    "how often you do this",
+                    "when you did this",
+                    "why you dislike it"
+                ]
+            },
+            {
+                number: "53",
+                title: "Long-Term Goal",
+                cueCard: "Describe a long-term goal you would like to achieve.",
+                bullets: [
+                    "what it is",
+                    "how long you have had it",
+                    "how you will achieve it",
+                    "why you set this goal"
+                ]
+            },
+            {
+                number: "54",
+                title: "Person Who Faced Difficulties But Succeeded",
+                cueCard: "Describe a person who met difficulties but succeeded.",
+                bullets: [
+                    "who this friend is",
+                    "what the achievement was",
+                    "what he or she did",
+                    "why you were proud of your friend's achievement"
+                ]
+            },
+            {
+                number: "55",
+                title: "Technological Problem",
+                cueCard: "Describe a challenging technological problem you faced.",
+                bullets: [
+                    "what the problem was",
+                    "when and where you faced it",
+                    "how challenging it was",
+                    "how you solved it"
+                ]
+            },
+            {
+                number: "56",
+                title: "Person Who Helped You Solve a Problem",
+                cueCard: "Describe a person who did something to help you solve a problem.",
+                bullets: [
+                    "what the problem was",
+                    "when and where you faced it",
+                    "how this person solved it",
+                    "how you felt about the experience"
+                ]
+            },
+            {
+                number: "57",
+                title: "Changing an Opinion",
+                cueCard: "Describe a time when you changed your opinion.",
+                bullets: [
+                    "what the original opinion was",
+                    "why you changed it",
+                    "when it was",
+                    "how you felt about it"
+                ]
+            },
+            {
+                number: "58",
+                title: "Message or Email",
+                cueCard: "Describe a time when you sent a message or an email to someone but received no reply for a long time.",
+                bullets: [
+                    "who you sent it to",
+                    "what it was about",
+                    "whether you finally received the reply",
+                    "how you felt about the experience"
+                ]
+            },
+            {
+                number: "59",
+                title: "Ad with a Famous Person in It",
+                cueCard: "Describe an ad with a famous person in it.",
+                bullets: [
+                    "who the person is",
+                    "what the ad is about",
+                    "where you can see it",
+                    "how you feel about it"
+                ]
+            },
+            {
+                number: "60",
+                title: "Boring Place",
+                cueCard: "Describe a boring place.",
+                bullets: [
+                    "what place it is",
+                    "who you went there with",
+                    "what you did there",
+                    "why you think it's boring"
+                ]
+            },
+            {
+                number: "61",
+                title: "Interesting Video",
+                cueCard: "Describe an interesting video.",
+                bullets: [
+                    "what it is about",
+                    "when and where you watched it",
+                    "why you watched it",
+                    "how you feel about it"
+                ]
+            },
+            {
+                number: "62",
+                title: "Story or Book with Animals in It",
+                cueCard: "Describe a story or book with animals in it.",
+                bullets: [
+                    "what it is about",
+                    "what animals are in it",
+                    "why you read it",
+                    "what you think of it"
+                ]
+            },
+            {
+                number: "63",
+                title: "Person Who Wants to Work in the Medical Field",
+                cueCard: "Describe a person you know who would like to work in the medical field.",
+                bullets: [
+                    "how you know them",
+                    "what they would like to do",
+                    "when they started to think about that",
+                    "why they would like to choose this career"
+                ]
+            },
+            {
+                number: "64",
+                title: "Person Who Works in a Successful Company",
+                cueCard: "Describe a person who works in a successful company.",
+                bullets: [
+                    "who this person is",
+                    "what this person does in this company",
+                    "what this business does",
+                    "why you think it's successful"
+                ]
+            },
+            {
+                number: "65",
+                title: "Local News",
+                cueCard: "Describe local news that people were interested in.",
+                bullets: [
+                    "what the news was",
+                    "where you saw or heard it",
+                    "who was involved",
+                    "why people were interested in it"
+                ]
+            },
+            {
+                number: "66",
+                title: "Person Who Is Good at Learning New Languages",
+                cueCard: "Describe a person who is good at learning and speaking new languages.",
+                bullets: [
+                    "how you know this person",
+                    "how this person learns new languages",
+                    "how many languages this person can speak",
+                    "how you feel about this person"
+                ]
+            }
+        ];
+
+        const part3Topics = [
+            {
+                number: "32",
+                title: "Travelling, Rest",
+                questions: [
+                    "Why do some people prefer to travel in their own country rather than going abroad?",
+                    "Some people don't like to travel abroad. Why?",
+                    "Why do people choose to travel or live abroad?"
+                ]
+            },
+            {
+                number: "33",
+                title: "Food and Cooking",
+                questions: [
+                    "What food do you (people in your country) eat on special occasions?",
+                    "What is the difference between special food in your country and other countries?",
+                    "Why do many people like to spend a lot of money on food on special days?",
+                    "What do you think of people using their mobile phones during a meal?",
+                    "Do you think it's good to communicate when eating with your family?",
+                    "More and more people are unwilling to cook. Why is this happening?"
+                ]
+            },
+            {
+                number: "34",
+                title: "Tall Buildings",
+                questions: [
+                    "What do you think buildings will be like in the future?",
+                    "Which do most people prefer, living in a bungalow or in a tall building?",
+                    "Why are taller and taller building being constructed nowadays?"
+                ]
+            },
+            {
+                number: "35",
+                title: "Getting Up Early",
+                questions: [
+                    "Why do people get up early?",
+                    "Are there any situations when it's not good to arrive early?",
+                    "Is it good to arrive early in any situation?",
+                    "Why do some people stay up late at night?",
+                    "Is it easy to get up early?"
+                ]
+            },
+            {
+                number: "36",
+                title: "Rules and Laws",
+                questions: [
+                    "Do people in your country usually obey the law?",
+                    "What are some rules that exist in schools or workplaces in your country?",
+                    "What kind of behaviour is considered good behaviour?",
+                    "How can parents teach children to obey rules?",
+                    "What are the benefits of obeying rules?",
+                    "Do you think children can learn about the law outside of school?"
+                ]
+            },
+            {
+                number: "37",
+                title: "Growing Plants",
+                questions: [
+                    "Do people in your country like to grow plants?",
+                    "What are the advantages of growing plants at home?",
+                    "Do people like to grow vegetables in your country?",
+                    "What are the advantages of growing vegetables at home?",
+                    "How do people feel when they eat vegetables that they grew on their own?"
+                ]
+            },
+            {
+                number: "38",
+                title: "Friendship, Social Media",
+                questions: [
+                    "Do you still keep in touch with your friends from childhood?",
+                    "What's the difference between having younger friends and older friends?",
+                    "Has technology changed people's friendships? How?",
+                    "What do you think of communicating via social media?",
+                    "Will online social media replace face-to-face communication?",
+                    "Is it necessary for kids to have some close friends?"
+                ]
+            },
+            {
+                number: "39",
+                title: "Planning",
+                questions: [
+                    "Do old people often change plans?",
+                    "Do young people like to change plans?",
+                    "What are the common reasons when people need to change plans?",
+                    "How would you tell your friends if you had to change your plans?",
+                    "How does technology help people make plans?",
+                    "Why do parents still make plans for their children nowadays?"
+                ]
+            },
+            {
+                number: "40",
+                title: "Food",
+                questions: [
+                    "What food do you eat on special occasions?",
+                    "Is food now better than in the past?",
+                    "Are there any differences between the food people eat today and the food people ate in the past?"
+                ]
+            },
+            {
+                number: "41",
+                title: "Sports Events, Competition",
+                questions: [
+                    "What is the difference between watching sports events at home and at the stadium?",
+                    "What are the advantages of watching sports events online?",
+                    "Why does somebody dislike to watch the Olympic Games?"
+                ]
+            },
+            {
+                number: "42",
+                title: "Holidays",
+                questions: [
+                    "What do you need to do before you travel?",
+                    "What preparations should people make before going on holiday?",
+                    "Where do people usually travel on holidays?",
+                    "Do you think it's important to do some preparation before you travel to new places?"
+                ]
+            },
+            {
+                number: "43",
+                title: "Making Decisions",
+                questions: [
+                    "Do you think children sometimes have to make important decisions?",
+                    "What important decisions do young people need to make after the completion of high school?",
+                    "Who can children turn to for help when making a decision?",
+                    "How do people make important decisions?",
+                    "What are the advantages of advertising?",
+                    "Do you think the influence of advertising is good?",
+                    "Do you think advertisements can influence our decisions when shopping?"
+                ]
+            },
+            {
+                number: "44",
+                title: "Teamwork, Leadership",
+                questions: [
+                    "Do you prefer to work in a team or own your own?",
+                    "Why do some people prefer to work on their own?",
+                    "What kinds of jobs require people to work in a team?",
+                    "What qualities do you think a good team member should have?"
+                ]
+            },
+            {
+                number: "45",
+                title: "Success in Business",
+                questions: [
+                    "Why do some people open their own business?",
+                    "Is it better to have your own business than work for a boss?",
+                    "What do you need to start a business?",
+                    "Do you agree that nowadays it is easier to set up a business than in the past?",
+                    "Do people in your country like to work in big companies or small companies?",
+                    "What challenges and difficulties do people face when they try to have a successful small business?",
+                    "What makes some companies more successful than others?"
+                ]
+            },
+            {
+                number: "46",
+                title: "Visiting Others, Accommodation",
+                questions: [
+                    "In your country, when people visit other people in their homes, do they usually bring a gift?",
+                    "What kind of houses or apartments do people prefer to buy?",
+                    "What is the difference between living in the countryside and the city?",
+                    "Do you prefer to live in the city or in the countryside?"
+                ]
+            },
+            {
+                number: "47",
+                title: "Rivers and Lakes",
+                questions: [
+                    "Why are rivers and lakes important to local people?",
+                    "How can rivers and lakes benefit local people?",
+                    "What water sports are popular in your country?",
+                    "Why do people like water sports?",
+                    "Do you think having a river or lake has an impact on tourism in the city?",
+                    "Are rivers and lakes important to a country?",
+                    "Are rivers and lakes good for transport?",
+                    "Do you think rivers and lakes attract tourists?"
+                ]
+            },
+            {
+                number: "48",
+                title: "Learning Languages",
+                questions: [
+                    "What are the difficulties of learning a new language?",
+                    "What difficulties do people face when learning a language?",
+                    "Why do people learn foreign languages?",
+                    "Do you think learning a foreign language is important?",
+                    "What can people do to learn a foreign language?",
+                    "What's the best way to learn a language?",
+                    "Which is better, to study a language alone or to study it in a group?",
+                    "What are the advantages and disadvantages of learning a language?",
+                    "Some people think that technology has made it unnecessary to learn languages. What do you think?"
+                ]
+            },
+            {
+                number: "49",
+                title: "Rules and Punishment",
+                questions: [
+                    "What can teachers do to make students obey rules?",
+                    "What are some rules that exist in schools or workplaces in your country?",
+                    "What should parents do to educate children about laws?",
+                    "When people break rules, how are they punished in your country?",
+                    "Do you think school rules are important?",
+                    "Are children unhappy with the school rules?",
+                    "What are the rules people should obey at work?"
+                ]
+            },
+            {
+                number: "50",
+                title: "Leisure Time",
+                questions: [
+                    "What leisure activities do old and young people prefer?",
+                    "How do people spend their leisure time in your country?",
+                    "How does technology affect the way people spend leisure time?",
+                    "Is leisure time important for everyone?",
+                    "Do you think only old people have time for leisure?"
+                ]
+            },
+            {
+                number: "51",
+                title: "Organising Things, Being Organized",
+                questions: [
+                    "How can parents help children to be organized?",
+                    "What factors should people consider organising events?"
+                ]
+            },
+            {
+                number: "52",
+                title: "Public Transport, Traffic Jams",
+                questions: [
+                    "Would you rather be in a car or bus in a traffic jam?",
+                    "What are good ways to manage traffic?",
+                    "Do you think highways will help reduce traffic jams?",
+                    "In what ways can we fix traffic problems?",
+                    "Will there be fewer people using cars because of improved public transportation?",
+                    "Will there be fewer cars if public transport is free?",
+                    "What benefits does public transport bring to the world?",
+                    "What needs to be improved in public transport?"
+                ]
+            },
+            {
+                number: "53",
+                title: "Goals",
+                questions: [
+                    "Why do people set goals?",
+                    "Why is it important for teenagers to set goals?",
+                    "Why should parents encourage children to have ambitions?",
+                    "When do young children start setting goals for themselves?"
+                ]
+            },
+            {
+                number: "54",
+                title: "Success",
+                questions: [
+                    "How would you define success?",
+                    "In general, how do people judge or assess the success of others?",
+                    "What does it take to become successful?",
+                    "Why is it that some people achieve success faster?",
+                    "What factors lead to success?"
+                ]
+            },
+            {
+                number: "55",
+                title: "AI",
+                questions: [
+                    "Have you ever had any experience with things related to AI?",
+                    "Have you ever used AI-based technology?"
+                ]
+            },
+            {
+                number: "56",
+                title: "Intelligence",
+                questions: [
+                    "Are people born clever or need to learn to be clever?",
+                    "Why are some children more intelligent than others?",
+                    "How do children become smart at school?",
+                    "Do you think society needs people with different types of intelligence?",
+                    "Does modern society need talents of all kinds?",
+                    "Do you think smart people are happy?",
+                    "Do you think smart people are happier than others?",
+                    "Do you think smart people are not good at certain things?",
+                    "Do you think the intelligence of a person is important?",
+                    "What ways do people use to judge someone's intelligence?",
+                    "Do you think there is anything that intelligent people find difficult to do?"
+                ]
+            },
+            {
+                number: "57",
+                title: "Opinions and Ideas",
+                questions: [
+                    "When do children begin to have their own ideas and opinions?",
+                    "Who do children listen to more, their parents or their teachers?",
+                    "Who are smart children likely to be influenced by?",
+                    "Do you think children will always have ideas and opinions similar to those of their parents?",
+                    "Are children's opinions influenced by their parents?",
+                    "What do young people have strong opinions about?",
+                    "How can teachers help children develop their ideas and opinions?",
+                    "When do people change opinions?"
+                ]
+            },
+            {
+                number: "58",
+                title: "Messages",
+                questions: [
+                    "Why do people write letters?",
+                    "Nowadays, do people prefer to write letters or emails?",
+                    "On what particular occasion do you prefer to write letters?",
+                    "Do you think traditional letters are a good way to send messages?"
+                ]
+            },
+            {
+                number: "59",
+                title: "Advertising",
+                questions: [
+                    "What are the advantages of advertising?",
+                    "Do you think the influence of advertising is good?",
+                    "Many advertisers like to use sports stars' endorsements. What are the reasons?",
+                    "Which one is more effective, newspaper advertising or online advertising?",
+                    "What do you think of online advertising?",
+                    "What do you think of celebrity endorsement?",
+                    "What factors should be taken into account while making advertisements?"
+                ]
+            },
+            {
+                number: "60",
+                title: "Boredom",
+                questions: [
+                    "What can people do to fight boredom?",
+                    "Do you think young people get bored more quickly than old people?",
+                    "Do you think having a daily routine is boring?",
+                    "In what situations do people usually feel bored?",
+                    "Why do some people get bored faster than others?",
+                    "Some people say that it's good to feel bored sometimes. What do you think?",
+                    "Do you agree that it is impossible to feel bored in our today's world?"
+                ]
+            },
+            {
+                number: "61",
+                title: "Videos",
+                questions: [
+                    "Do teachers play videos in class in your country?",
+                    "Why are young people so obsessed with watching short videos?"
+                ]
+            },
+            {
+                number: "62",
+                title: "Animals",
+                questions: [
+                    "Why do stories and movies for children always feature animals?",
+                    "Why do people like to keep pets?",
+                    "What are the advantages of keeping a pet?",
+                    "Do you think children love animals more than old people do?",
+                    "Do you like to take care of animals?",
+                    "How are pets now different from those in the past?",
+                    "What problems will keeping pets bring?",
+                    "Is it safe for animals to live in cities?",
+                    "Should schools teach children about animals?"
+                ]
+            },
+            {
+                number: "63",
+                title: "Doctors, Biology, Medical Research",
+                questions: [
+                    "Do you think it is necessary to learn first aid skills?",
+                    "What are the differences between the work of a doctor and that of a nurse?",
+                    "Do you think being a doctor is easy or difficult?",
+                    "Why do some children want to become doctors?",
+                    "Do you think learning biology is interesting for children?",
+                    "Do you think governments should put a large amount of money into medical research?"
+                ]
+            },
+            {
+                number: "64",
+                title: "Companies, Customer Satisfaction",
+                questions: [
+                    "Is having happy workers important for the success of a company?",
+                    "What are the good things about working for a big company?",
+                    "What are the benefits and disadvantages of working at an international company?"
+                ]
+            },
+            {
+                number: "65",
+                title: "News, National Identity",
+                questions: [
+                    "Do you think it's important to have a national identity?",
+                    "How can people develop their national identity?",
+                    "Why do local people like to read local news?",
+                    "Why do people like local news more than international news?",
+                    "How often do people in your country buy newspapers?",
+                    "Do you think visual media (film, photography) is important in how news is presented?",
+                    "What do you think of news on social media?",
+                    "How do people in your country get news?"
+                ]
+            },
+            {
+                number: "66",
+                title: "Foreign Languages",
+                questions: [
+                    "What can people do to learn a foreign language?",
+                    "What's the best way to learn a language?",
+                    "Why do people learn foreign languages?",
+                    "Do you think learning a foreign language is important?",
+                    "Is it more important to learn foreign languages now than before?",
+                    "Do you think that children adapt to new things more easily than adults?",
+                    "How can people learn new things?"
+                ]
+            }
+        ];
+
+        // ========== ФУНКЦИИ ==========
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBackToPart() {
+            // Возвращаемся на экран списка тем текущей части
+            showScreen(currentPartScreen);
+        }
+
+        function openTopic(header) {
+            const part = header.dataset.part;
+            const index = parseInt(header.dataset.index);
+            let topic;
+            let headingText;
+            let contentHtml = '';
+
+            if (part === '1') {
+                topic = part1Topics[index];
+                headingText = 'Part 1 · ' + topic.title;
+                contentHtml = `<ul class="question-list">
+                    ${topic.questions.map(q => `<li class="question-item">${q}</li>`).join('')}
+                </ul>`;
+                currentPartScreen = 'part1-screen';
+            } else if (part === '2') {
+                topic = part2Topics[index];
+                headingText = 'Part 2 · ' + topic.title;
+                contentHtml = `
+                    <div class="cue-card-main">${topic.cueCard}</div>
+                    <ul class="bullet-list">
+                        ${topic.bullets.map(b => `<li>${b}</li>`).join('')}
+                    </ul>
+                `;
+                currentPartScreen = 'part2-screen';
+            } else if (part === '3') {
+                topic = part3Topics[index];
+                headingText = 'Part 3 · ' + topic.title;
+                contentHtml = `<ul class="question-list">
+                    ${topic.questions.map(q => `<li class="question-item">${q}</li>`).join('')}
+                </ul>`;
+                currentPartScreen = 'part3-screen';
+            }
+
+            document.getElementById('topic-detail-heading').textContent = headingText;
+            document.getElementById('topic-detail-content').innerHTML = contentHtml;
+            showScreen('topic-detail-screen');
+        }
+
+        // Генерация списков тем
+        function buildPart1() {
+            const container = document.getElementById('part1-topics');
+            container.innerHTML = part1Topics.map((topic, index) => `
+                <div class="topic-item">
+                    <div class="topic-header" data-part="1" data-index="${index}" onclick="openTopic(this)">
+                        <div class="topic-title-wrapper">
+                            <span class="topic-number">${topic.number}</span>
+                            <span class="topic-title">${topic.title}</span>
+                        </div>
+                        <span class="topic-arrow">→</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function buildPart2() {
+            const container = document.getElementById('part2-topics');
+            container.innerHTML = part2Topics.map((topic, index) => `
+                <div class="topic-item">
+                    <div class="topic-header" data-part="2" data-index="${index}" onclick="openTopic(this)">
+                        <div class="topic-title-wrapper">
+                            <span class="topic-number">${topic.number}</span>
+                            <span class="topic-title">${topic.title}</span>
+                        </div>
+                        <span class="topic-arrow">→</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function buildPart3() {
+            const container = document.getElementById('part3-topics');
+            container.innerHTML = part3Topics.map((topic, index) => `
+                <div class="topic-item">
+                    <div class="topic-header" data-part="3" data-index="${index}" onclick="openTopic(this)">
+                        <div class="topic-title-wrapper">
+                            <span class="topic-number">${topic.number}</span>
+                            <span class="topic-title">${topic.title}</span>
+                        </div>
+                        <span class="topic-arrow">→</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Инициализация
+        let currentPartScreen = 'main-screen';
+        buildPart1();
+        buildPart2();
+        buildPart3();
+    </script>
+</body>
+</html>
